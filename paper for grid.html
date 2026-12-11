@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TMO Academy | Grid Test</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 5px;
+        }
+
+        .parent {
+            display: grid;
+            grid-template:
+                "header header" auto
+                "sidebar content" 1fr
+                "footer footer" auto
+                / 300px 1fr;
+            min-height: 100vh;
+            row-gap: 10px;
+            column-gap: 10px;
+            padding: 0;
+        }
+
+        .header {
+            grid-area: header;
+            background: #e7b6b6;
+            display: grid;
+            grid-template-columns: auto auto;
+            grid-template-rows: auto auto;
+            justify-content: space-between;
+            align-content: center;
+            height: 70px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border: 1px solid black;
+            border-radius: 3px;
+        }
+        .header p{
+            background: #405097;
+            border-radius: 20px;
+            justify-items: center;
+            align-content: center;
+            padding: 10px 20px 10px 20px;
+        }
+        header h2{
+            justify-items: center;
+            align-content: center;
+            color: white;
+        }
+        .sidebar {
+            grid-area: sidebar;
+            background: #2d3026;
+            padding: 15px;
+            min-height: 500px;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid black;
+            border-radius: 3px;
+        }
+
+        .content {
+            grid-area: content;
+            background: #8a96cf;
+            display: grid;
+            grid-template:
+                "banner banner box1" auto
+                "banner banner box2" auto
+                ".      half-div half-div" 40px
+                "btn    half-div half-div" 40px
+                "four-box split-l split-r" 100px
+                ".      .        ." 15%
+                / 1fr 1fr 1fr;
+            gap: 10px;
+            padding: 10px 10px 10px 10px;
+            height: 100%;
+            border: 1px solid black;
+            border-radius: 3px;
+        }
+
+        .banner {
+            grid-area: banner;
+            border: 1px solid black;
+            justify-items: center;
+            align-content: center;
+        }
+
+        .box1 {
+            grid-area: box1;
+            border: 1px solid black;
+            width: 140px;
+            justify-self: end;
+            justify-items: center;
+            align-content: center;
+        }
+
+        .box2 {
+            grid-area: box2;
+            border: 1px solid black;
+            height: 50px;
+            display: grid;
+            align-self: center;
+            justify-items: center;
+            align-content: center;
+        }
+
+        .btn-parent {
+            grid-area: btn;
+            display: grid;
+            padding: 0;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .btn {
+            border: 1px solid black;
+            justify-items: center ;
+            align-content: center;
+        }
+
+        .half-div {
+            grid-area: half-div;
+            border: 1px solid black;
+            display: grid;
+            text-align:center ;
+            align-items: center;
+            padding-left: 10px;
+        }
+
+        .four-box {
+            grid-area: four-box;
+            border: 1px solid black;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .mini-box {
+            border: 1px solid black;
+            text-align: center;
+            align-content:  center;
+        }
+
+        .split-l {
+            grid-area: split-l;
+            border: 1px solid black;
+            justify-items: center;
+            align-content: center;
+        }
+
+        .split-r {
+            grid-area: split-r;
+            border: 1px solid black;
+            justify-items: center;
+            align-content: center;
+        }
+
+        .footer{
+            grid-area: footer;
+            background: #9ce2c5;
+            height: 70px;
+            border: 1px solid black;
+            border-radius: 3px;
+            justify-items:  center;
+            align-content: center;
+        }
+        .side-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            row-gap: 10px;
+            column-gap: 10px;
+            padding: 10px;
+        }
+
+        .options {
+            padding: 10px;
+            border: 1px solid black;
+            text-align: center;
+            background-color: rgb(94, 88, 88);
+            color: white;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            color: #646b6a;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <header class="header">
+            <h2>TMO Academy Students Task</h2>
+            <p>Css Grid Test</p>
+        </header>
+        <aside class="sidebar">
+            <h2>Portal Menu</h2>
+            <div class="side-options">
+                <h3 class="options">Home</h3>
+                <h3 class="options">Settings</h3>
+                <h3 class="options">Projects</h3>
+                <h3 class="options">More</h3>
+            </div>
+        </aside>
+        <main class="content">
+            <div class="banner">
+                <h1>Main Banner</h1>
+            </div>
+
+            <div class="box1">
+                <h1>box1</h1>
+            </div>
+            <div class="box2">
+                <h1>box2</h1>
+            </div>
+            <div class="btn-parent">
+                <div class="btn">
+                    <h3>(Display Grid)</h3>
+                </div>
+            </div>
+            <div class="half-div">
+                <h2>half Div (grid tempelate areas , 2 row , 2 span , 3/4 columns )</h2>
+            </div>
+            <div class="four-box">
+                <div class="mini-box">Card 1</div>
+                <div class="mini-box">Card 2</div>
+                <div class="mini-box">Card 3</div>
+                <div class="mini-box">Card 4</div>
+            </div>
+            <div class="split-l">
+                <h1>Split-Left</h1>
+            </div>
+            <div class="split-r">
+                <h1>Split-Right</h1>
+            </div>
+        </main>
+        <footer class="footer">
+            <h3 class="center">© 2026 All Rights Reserved</h3>
+        </footer>
+    </div>
+</body>
+</html>
