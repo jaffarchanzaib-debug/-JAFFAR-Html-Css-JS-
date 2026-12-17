@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task With Grid Tempelate start + End</title>
+    <style>
+        *{
+            box-sizing: border-box;
+            padding: 5px;
+            margin: 0;
+        }
+        body{
+            background: #d2c2c2;
+        }
+        .parent{
+            display: grid;
+            grid-template:
+            "header header header" 10%
+            "sidebar content content" 1fr
+            "footer footer footer" 10%
+            / 20% 1fr 1fr;
+            height: 100vh;
+            gap: 10px;
+        }
+        .header{
+            grid-area: header;
+            background: black;
+            border-radius: 10px;
+        }
+        .header h1{
+            color: white;
+        }
+        .sidebar{
+            grid-area: sidebar;
+            background: black;
+            border-radius: 10px;
+        }
+        .sidebar h1{
+            color: white;
+        }
+        .content{
+            grid-area: content;
+            background: white;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: repeat(4,1fr);
+            grid-template-areas:
+            "banner banner box1"
+            "banner banner box1"
+            "box2 box3 btn-parent"
+            "box4 box5 box6";
+            gap: 10px;
+            border-radius: 5px;
+            padding: 10px;
+
+        }
+        .banner{
+            grid-area: banner;
+            border: 1px solid black;
+            border-radius: 10px;
+            background: #091155;
+        }
+        .banner h1{
+            color: white;
+        }
+        .box1{
+            grid-area: box1;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .box2{
+            grid-area: box2;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .box3{
+            grid-area: box3;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .btn-parent{
+            grid-area: btn-parent;
+            display:grid;
+            grid-template-columns: 1fr 1fr ;
+            padding: 0;
+        }
+        .btn{
+            border: 1px solid black;
+            height: 50px;
+            align-self: center;
+            grid-column-start: 2;
+            grid-column-end: 3;
+            border-radius: 10px;
+        }
+        .box4{
+            grid-area: box4;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .box5{
+            grid-area: box5;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .box6{
+            grid-area: box6;
+            border: 1px solid black;
+            border-radius: 10px;
+        }
+        .footer{
+            grid-area: footer;
+            background: black;
+            border-radius: 10px;
+        }
+        .footer h1{
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <header class="header">
+            <h1>TMO Academy Task 2</h1>
+        </header>
+        <aside class="sidebar">
+            <h1>Sidebar</h1>
+        </aside>
+        <main class="content">
+            <div class="banner">
+                <h1>Banner</h1>
+            </div>
+            <div class="box1">
+                <h1>Track Timeline</h1>
+            </div>
+            <div class="box2">
+                <h1>Flex-Container</h1>
+            </div>
+            <div class="box3">
+                <h1>Flex-items</h1>
+            </div>
+            <div class="btn-parent">
+                <div class="btn">
+                    <h3>Lab Property</h3>
+                </div>
+                
+            </div>
+            <div class="box4">
+                <h1>Grid Tracks</h1>
+            </div>
+            <div class="box5">
+                <h1>
+                    Extra Practice 1
+                </h1>
+            </div>
+            <div class="box6">
+                <h1>Extra Practice 2</h1>
+            </div>
+        </main>
+        <footer class="footer">
+            <h1>footer</h1>
+        </footer>
+    </div>
+</body>
+</html>
